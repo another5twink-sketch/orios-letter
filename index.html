@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 0; size: 8.5in 11in; }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 8.5in;
+    height: 11in;
+    overflow: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #000000; 
+    background-color: #FFFFFF;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .container {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0.625in 0.625in 0.625in 0.65in;
+    position: relative;
+  }
+
+  .logo-container {
+    position: absolute;
+    top: 1.45in; 
+    right: 0.85in;
+  }
+
+  .logo-container img {
+    max-width: 140px;
+    max-height: 60px;
+  }
+
+  .address-spacer {
+    height: 2.7in;
+    width: 100%;
+  }
+
+  .content {
+    text-align: justify;
+    width: 100%;
+  }
+
+  .content p {
+    margin: 0 0 18px 0;
+  }
+
+  .inline-qr-block {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0; 
+  }
+
+  .qr-text {
+    vertical-align: middle;
+    text-align: left;
+    font-size: 15px;
+    font-weight: normal; 
+    padding-right: 20px;
+  }
+
+  .qr-image-cell {
+    text-align: right;
+    vertical-align: middle;
+    /* СДВИНУЛ QR ЛЕВЕЕ: добавил отступ от правого края */
+    padding-right: 15px; 
+    width: 120px; 
+  }
+
+  .qr-image-cell img {
+    width: 95px; 
+    height: 95px; 
+    border: 2px solid #000000; 
+    border-radius: 6px; 
+    /* ВЕРНУЛ ВОЗДУХ: микро-зазор между рамкой и QR-кодом */
+    padding: 2px; 
+  }
+
+  .signature {
+    margin-top: 30px;
+    text-align: left; 
+  }
+
+  .signature p {
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    
+    <div class="logo-container">
+      <img src="{{logo_url}}" alt="Logo">
+    </div>
+    
+    <div class="address-spacer"></div>
+    
+    <div class="content">
+      <p>Hello,</p>
+      
+      <p>My name is {{owner_name}}. I recently wrote to you that on {{deadline}} I will be putting up a fence for your neighbor {{customer_name}}.</p>
+      
+      <p>I figured since we will be right next door anyway, we could take a look at your fence too. We can quickly calculate everything and let you know how much it would cost and when we could get it done, if you are even considering it.</p>
+      
+      <table class="inline-qr-block">
+        <tr>
+          <td class="qr-text">
+            Check out our work and reviews in your neighborhood:
+          </td>
+          <td class="qr-image-cell">
+            <img src="{{qr_url}}" alt="QR Code">
+          </td>
+        </tr>
+      </table>
+      
+      <p>If you are interested, call {{company_phone}}, and I will tell the guys to stop by that same day.</p>
+      
+      <div class="signature">
+        <p>Sincerely,</p>
+        <p>{{company_name}}</p>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>
